@@ -1,0 +1,41 @@
+\documentclass[12pt,border=1pt]{standalone}
+\input{style}
+\input{../data/strata_meta}
+\newcommand{\sw}{120pt}   % panel side
+\newcommand{\key}[2]{\tikz[baseline=-0.7ex]\filldraw[fill=#1, draw=cGrey, line width=0.3pt] (0,-3.2pt) rectangle (7pt,3.2pt);\,#2}
+\begin{document}
+\begin{tikzpicture}[x=\sw/\strataW, y=\sw/\strataH]
+\foreach \img/\x/\ttl in {strata_ref/0/{(a) Reference labels}, strata_map/1/{(b) Map}, strata_str/2/{(c) Strata}} {
+  \begin{scope}[shift={({\x*(\strataW+12)},0)}]
+    \node[anchor=south west, inner sep=0pt] at (0,0)
+      {\includegraphics[width=\sw, height=\sw, interpolate=false]{../data/\img.png}};
+    \draw[cGrey, line width=0.4pt] (0,0) rectangle (\strataW,\strataH);
+    \node[anchor=base, font=\footnotesize\bfseries, text=cInk] at (\strataW/2,\strataH+4) {\ttl};
+  \end{scope}
+}
+% training blocks on the map panel
+\begin{scope}[shift={({\strataW+12},0)}]
+  \pgfplotstableread[col sep=comma]{../data/strata_blocks.csv}\blocks
+  \pgfplotstablegetrowsof{\blocks}\let\nb=\pgfplotsretval
+  \foreach \r in {1,...,\nb} {
+    \pgfmathtruncatemacro{\rr}{\r-1}
+    \pgfplotstablegetelem{\rr}{x0}\of\blocks\let\xa=\pgfplotsretval
+    \pgfplotstablegetelem{\rr}{y0}\of\blocks\let\ya=\pgfplotsretval
+    \pgfplotstablegetelem{\rr}{x1}\of\blocks\let\xb=\pgfplotsretval
+    \pgfplotstablegetelem{\rr}{y1}\of\blocks\let\yb=\pgfplotsretval
+    \draw[cBlue, line width=1.1pt] (\xa,\ya) rectangle (\xb,\yb);
+  }
+\end{scope}
+% scale bar: 500 m = 50 pixels of 10 m
+\fill[white, opacity=0.85] (3,2.5) rectangle (61,13);
+\draw[cInk, line width=1.4pt] (6,5) -- (56,5);
+\node[font=\scriptsize, text=cInk, anchor=south, inner sep=1pt] at (31,5.5) {500\,m};
+% keys
+\node[anchor=north, font=\scriptsize, text=cInk, align=center] at (\strataW/2,-4)
+  {\key{cCoffee}{coffee}\quad\key{cOther}{other}\\[1pt]\key{cMixed}{mixed (not in population)}};
+\node[anchor=north, font=\scriptsize, text=cInk, align=center] at ({1.5*\strataW+12},-4)
+  {\key{cCoffee}{coffee}\quad\key{cOther}{other}\\[1pt]\tikz[baseline=-0.7ex]\draw[cBlue, line width=1.1pt] (0,-3pt) rectangle (7pt,3pt);\,training block};
+\node[anchor=north, font=\scriptsize, text=cInk, align=center] at ({2.5*\strataW+24},-4)
+  {\key{cCoffee}{core coffee}\quad\key{cOther}{core other}\\[1pt]\key{cOrange}{boundary}};
+\end{tikzpicture}
+\end{document}

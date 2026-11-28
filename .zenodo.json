@@ -1,0 +1,14 @@
+{
+  "title": "A design-based protocol for accuracy and area assessment of smallholder perennial crop maps: code and results",
+  "upload_type": "software",
+  "description": "<p>Code and per-map results of the MethodsX article <em>A design-based protocol for accuracy and area assessment of smallholder perennial crop maps, tested against cross-validation on a fully labelled population</em>.</p><p>Contents: stratified estimators of overall, user's and producer's accuracy, crop area and the error matrix (Stehman 2014), with core/boundary strata and estimation for mixed units; a command-line tool that draws a stratified sample from a GeoTIFF map, writes a blind interpretation sheet and reports the estimates; tests; the validation experiment on the ViCoffee-S2 dataset (120 random-forest maps compared with random, block and leave-one-site-out cross-validation); and the scripts that produce every table, number and figure of the article.</p>",
+  "creators": [
+    {"name": "Bui, Cao Vu", "affiliation": "Department of Artificial Intelligence, FPT University, Da Nang, Vietnam"}
+  ],
+  "keywords": ["accuracy assessment", "stratified sampling", "area estimation", "cross-validation", "Sentinel-2", "coffee", "smallholder agriculture"],
+  "license": "MIT",
+  "related_identifiers": [
+    {"identifier": "10.17632/x72bs74bg6.3", "relation": "references", "resource_type": "dataset"},
+    {"identifier": "10.1016/j.dib.2026.113453", "relation": "references", "resource_type": "publication-article"}
+  ]
+}

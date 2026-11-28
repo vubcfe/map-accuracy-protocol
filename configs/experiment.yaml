@@ -1,0 +1,21 @@
+# V1: one experiment per (regime, budget); one seed = one training set and map.
+# Results: results/<experiment>/seed_<s>.json. Metric keys are "<estimator>__<quantity>", see src/experiment.py.
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+experiments:
+  clu_b020: {description: "clustered, 20 blocks",  params: {regime: clustered, budget: 20,  repeats: 500}}
+  clu_b050: {description: "clustered, 50 blocks",  params: {regime: clustered, budget: 50,  repeats: 500}}
+  clu_b100: {description: "clustered, 100 blocks", params: {regime: clustered, budget: 100, repeats: 500}}
+  clu_b200: {description: "clustered, 200 blocks", params: {regime: clustered, budget: 200, repeats: 500}}
+  dis_b020: {description: "dispersed, 20 blocks",  params: {regime: dispersed, budget: 20,  repeats: 500}}
+  dis_b050: {description: "dispersed, 50 blocks",  params: {regime: dispersed, budget: 50,  repeats: 500}}
+  dis_b100: {description: "dispersed, 100 blocks", params: {regime: dispersed, budget: 100, repeats: 500}}
+  dis_b200: {description: "dispersed, 200 blocks", params: {regime: dispersed, budget: 200, repeats: 500}}
+  # post hoc: blocks from the three most coffee-rich sites
+  sel_b020: {description: "selected, 20 blocks",  params: {regime: selected, budget: 20,  repeats: 500}}
+  sel_b050: {description: "selected, 50 blocks",  params: {regime: selected, budget: 50,  repeats: 500}}
+  sel_b100: {description: "selected, 100 blocks", params: {regime: selected, budget: 100, repeats: 500}}
+  sel_b200: {description: "selected, 200 blocks", params: {regime: selected, budget: 200, repeats: 500}}
+
+# Formatting is done by scripts/analyze_v1.py; metrics here use the default (kind other).
+metrics: {}

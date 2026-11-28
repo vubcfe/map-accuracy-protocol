@@ -1,0 +1,39 @@
+\documentclass[12pt,border=1pt]{standalone}
+\input{style}
+\newcommand{\stepbox}[5]{% #1 name, #2 x, #3 colour, #4 title, #5 body
+  \node[draw=#3, line width=1pt, rounded corners=3pt, fill=white, minimum width=\bw, minimum height=\bh,
+        anchor=north west, inner sep=0pt] (#1) at (#2,0) {};
+  \fill[#3!12, rounded corners=3pt] ([xshift=0.5pt,yshift=-0.5pt]#1.north west) rectangle
+        ([xshift=-0.5pt,yshift=-17pt]#1.north east);
+  \draw[#3, line width=0.6pt] ([yshift=-17pt]#1.north west) -- ([yshift=-17pt]#1.north east);
+  \node[anchor=north, font=\scriptsize\bfseries, text=cInk, inner sep=0pt] at ([yshift=-5pt]#1.north) {#4};
+  \node[anchor=north west, font=\scriptsize, text=cInk, text width=\bw-10pt, align=left, inner sep=0pt, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=50\rightskip=0pt plus 1fil}]
+        at ([xshift=5pt,yshift=-23pt]#1.north west) {#5};
+}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt]
+\pgfmathsetlengthmacro{\gap}{20pt}
+\pgfmathsetlengthmacro{\bw}{(389pt-3*\gap)/4}
+\pgfmathsetlengthmacro{\bh}{140pt}
+\def\item#1{\textcolor{cInkTwo}{\textbullet}\,#1\par\vspace{2.5pt}}
+\stepbox{s1}{0}{cBlue}{1\enspace Sampling design}{%
+  \item{Frame: region minus training sites and a buffer}
+  \item{Strata from the map: map classes, or core/boundary}
+  \item{$n_{\min}$ per stratum, rest $\propto N_h S_h$; check anticipated SE}}
+\stepbox{s2}{\bw+\gap}{cAqua}{2\enspace Response design}{%
+  \item{Blind VHR interpretation, random order}
+  \item{Coffee fraction of the 10\,m cell in six classes}
+  \item{Plot rules, imagery date}
+  \item{Second interpreter on ${\geq}20\,\%$}}
+\stepbox{s3}{2*\bw+2*\gap}{cOrange}{3\enspace Analysis}{%
+  \item{Stratified estimators (Stehman 2014)}
+  \item{Error matrix in area proportions}
+  \item{OA, UA, PA, crop area with 95\,\% CI}
+  \item{Mixed units; reference error $d\rightarrow q$}}
+\stepbox{s4}{3*\bw+3*\gap}{cGrey}{4\enspace Cross-validation}{%
+  \item{Random CV, block CV and leave-one-site-out (LOSO) CV on the training data}
+  \item{Reported beside the design-based estimate and its interval, not in place of it}}
+\foreach \a/\b in {s1/s2, s2/s3, s3/s4}
+  \draw[-{Stealth[length=7pt,width=8pt]}, cInk, line width=1.6pt] ([xshift=2.5pt]\a.east) -- ([xshift=-2.5pt]\b.west);
+\end{tikzpicture}
+\end{document}

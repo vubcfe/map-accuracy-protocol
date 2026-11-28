@@ -1,0 +1,27 @@
+\documentclass[12pt,border=8pt]{standalone}
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+\node[anchor=north, font=\normalsize\bfseries, text=cInk] (t) at (0,0)
+  {Design-based accuracy and area assessment of smallholder perennial crop maps};
+\node[anchor=north, inner sep=0pt] (wf) at ($(t.south)+(0,-8pt)$) {\includegraphics[width=390pt]{fig_workflow.pdf}};
+\node[anchor=north, font=\footnotesize\bfseries, text=cInk] (pt) at ($(wf.south)+(0,-12pt)$)
+  {How far is a reported overall accuracy from the true one? (simulation on a fully labelled population)};
+\begin{axis}[at={($(pt.south)+(52pt,-22pt)$)}, anchor=north, scale only axis, width=250pt, height=112pt,
+  xmin=0, xmax=12.5, ymin=-0.6, ymax=5.6, ytick={0,...,5},
+  yticklabels={{design-based, 7.9\,\% reference errors}, {design-based, 4.0\,\% reference errors},
+               {design-based sample, $n=300$}, {leave-one-site-out CV}, {block CV}, {random CV}},
+  yticklabel style={font=\footnotesize, text=cInk}, y axis line style={draw=none}, ytick style={draw=none},
+  ymajorgrids=false, xmajorgrids, xlabel={Root mean squared error (percentage points)},
+  legend style={at={(0.5,1.02)}, anchor=south, legend columns=2, font=\footnotesize,
+                /tikz/every even column/.append style={column sep=14pt}},
+]
+\pgfplotsinvokeforeach{0,...,5}{\addplot[cRule, line width=0.5pt, forget plot] coordinates {(0,#1) (12.5,#1)};}
+\addplot[only marks, mark=*, mark size=2.7pt, cInk, mark options={draw=white, line width=0.4pt}]
+  table[x=all, y expr=\thisrow{y}+0.14, col sep=comma] {../data/ga_rmse.csv};
+\addplot[only marks, mark=diamond*, mark size=3.4pt, cOrange, mark options={draw=white, line width=0.4pt}]
+  table[x=sel, y expr=\thisrow{y}-0.14, col sep=comma] {../data/ga_rmse.csv};
+\legend{random or clustered training sites, coffee-rich training sites}
+\end{axis}
+\end{tikzpicture}
+\end{document}

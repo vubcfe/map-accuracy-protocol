@@ -1,0 +1,38 @@
+% Shared style of all figures. Each figure is a standalone document drawn at the text width of
+% the manuscript (elsarticle preprint 12pt: 390 pt), so that its text appears at its true size.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.misc,shapes.geometric}
+\usepgfplotslibrary{groupplots}
+
+% palette (validated for colour-vision deficiency; see scripts/analyze_v1.py history)
+\definecolor{cBlue}{HTML}{257DE0}
+\definecolor{cOrange}{HTML}{F47230}
+\definecolor{cAqua}{HTML}{00B894}
+\definecolor{cInk}{HTML}{191919}
+\definecolor{cInkTwo}{HTML}{5A5A5A}
+\definecolor{cGrey}{HTML}{8C8C8C}
+\definecolor{cRule}{HTML}{E6E6E6}
+\definecolor{cBand}{HTML}{EBEBEB}
+\definecolor{cCoffee}{HTML}{6B4F2A}
+\definecolor{cOther}{HTML}{F2F2F2}
+\definecolor{cMixed}{HTML}{BDBDBD}
+
+\newlength{\figwidth}\setlength{\figwidth}{390pt}
+
+\pgfplotsset{
+  every axis/.append style={
+    font=\footnotesize, axis line style={cGrey, line width=0.5pt}, tick style={cGrey, line width=0.5pt},
+    major tick length=3pt, tick label style={color=cInkTwo}, label style={color=cInk},
+    title style={font=\footnotesize\bfseries, color=cInk, yshift=-2pt},
+    axis x line*=bottom, axis y line*=left, ymajorgrids, major grid style={cRule, line width=0.4pt},
+    legend style={draw=none, fill=none, font=\footnotesize, text=cInk},
+    legend cell align=left,
+  },
+  series/.style={line width=1.2pt, mark size=2.2pt, mark options={solid, draw=white, line width=0.5pt}},
+}

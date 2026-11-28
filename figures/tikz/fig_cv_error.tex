@@ -1,0 +1,32 @@
+\documentclass[12pt,border=1pt]{standalone}
+\input{style}
+\pgfplotsset{eb/.style={error bars/.cd, y dir=both, y explicit, error mark=none,
+  error bar style={line width=0.7pt}}}
+\newcommand{\cvpanel}[2]{%
+  \nextgroupplot[title={#2}]
+  \addplot[draw=none, fill=cBand, forget plot] table[x=i, y=hw, col sep=comma] {../data/cv_#1.csv} \closedcycle;
+  \addplot[draw=none, fill=cBand, forget plot] table[x=i, y expr=-\thisrow{hw}, col sep=comma] {../data/cv_#1.csv} \closedcycle;
+  \addplot[cGrey, line width=0.5pt, forget plot] coordinates {(-0.45,0) (3.45,0)};
+  \addplot[series, cBlue, mark=*, eb] table[x expr=\thisrow{i}-0.15, y=random, y error=randomsd, col sep=comma] {../data/cv_#1.csv};
+  \addplot[series, cOrange, mark=square*, eb] table[x=i, y=block, y error=blocksd, col sep=comma] {../data/cv_#1.csv};
+  \addplot[series, cAqua, mark=triangle*, mark size=2.7pt, eb] table[x expr=\thisrow{i}+0.15, y=site, y error=sitesd, col sep=comma] {../data/cv_#1.csv};
+}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=3 by 1, horizontal sep=9pt, y descriptions at=edge left},
+  scale only axis, width=110pt, height=118pt,
+  xmin=-0.45, xmax=3.45, ymin=-12.5, ymax=17.5, xtick={0,1,2,3}, xticklabels={20,50,100,200}, 
+  ytick={-10,-5,0,5,10,15}, ylabel={Estimated $-$ true OA (pp)},
+  ylabel style={yshift=-3pt}, clip=false,
+  legend style={at={(1.53,-0.27)}, anchor=north, legend columns=2, /tikz/every even column/.append style={column sep=12pt}},
+]
+\cvpanel{clu}{Clustered}
+\addlegendimage{legend image code/.code={\fill[cBand] (0pt,-3pt) rectangle (12pt,3pt);}}
+\legend{Random CV, Block CV (270\,m), LOSO CV, $\pm1.96$\,SE of the design-based estimate ($n=300$)}
+\cvpanel{dis}{Dispersed}
+\node[font=\footnotesize, text=cInk, anchor=north] at (rel axis cs:0.5,-0.13) {Number of training blocks $b$};
+\cvpanel{sel}{Selected (post hoc)}
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

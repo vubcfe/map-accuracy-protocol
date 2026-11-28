@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+data/
+generated/
+checks/
+figures/*.pdf
+figures/*.png
+figures/tikz/*.pdf
+figures/tikz/*.aux
+figures/tikz/*.log
+assessment/

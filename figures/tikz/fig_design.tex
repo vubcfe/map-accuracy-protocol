@@ -1,0 +1,24 @@
+\documentclass[12pt,border=1pt]{standalone}
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=50pt},
+  scale only axis, width=146pt, height=110pt, xmode=log, xmin=85, xmax=820,
+  xtick={100,300,700}, xticklabels={100,300,700}, xlabel={Sample size $n$}, log ticks with fixed point,
+]
+\nextgroupplot[ylabel={Coverage of 95\,\% CI for OA (\%)}, ymin=92, ymax=96, ytick={92,93,94,95,96},
+  legend style={at={(1.18,-0.32)}, anchor=north, legend columns=3, /tikz/every even column/.append style={column sep=12pt}}]
+\addplot[cInkTwo, dashed, line width=0.6pt, forget plot] coordinates {(85,95) (820,95)};
+\node[font=\scriptsize, text=cInkTwo, anchor=south east] at (axis cs:800,95) {nominal};
+\addplot[series, cGrey, mark=*] table[x=n, y=srscov, col sep=comma] {../data/design.csv};
+\addplot[series, cOrange, mark=square*] table[x=n, y=map2cov, col sep=comma] {../data/design.csv};
+\addplot[series, cBlue, mark=triangle*, mark size=2.7pt] table[x=n, y=prop3cov, col sep=comma] {../data/design.csv};
+\legend{SRS, Map-class strata, Core/boundary strata}
+\nextgroupplot[ylabel={SD of the OA estimate (pp)}, ymin=1, ymax=4.2]
+\addplot[series, cGrey, mark=*] table[x=n, y=srssd, col sep=comma] {../data/design.csv};
+\addplot[series, cOrange, mark=square*] table[x=n, y=map2sd, col sep=comma] {../data/design.csv};
+\addplot[series, cBlue, mark=triangle*, mark size=2.7pt] table[x=n, y=prop3sd, col sep=comma] {../data/design.csv};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}
